@@ -40,8 +40,8 @@ public class Persona {
     @Column(name = "genero")
     private String genero;
 
-    @Column(name = "identificacion")
-    private Long identificacion;
+    @Column(name = "identificacion", columnDefinition = "BIGINT")
+    private String identificacion;
 
     @Column(name = "tipo_identificacion")
     private String tipoIdentificacion;

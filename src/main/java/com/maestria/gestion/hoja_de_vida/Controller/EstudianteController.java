@@ -11,30 +11,52 @@ import com.maestria.gestion.hoja_de_vida.DTO.response.EstudianteResponseDTO;
 import com.maestria.gestion.hoja_de_vida.Service.EstudianteService;
 
 @RestController
-@RequestMapping("/api/hoja-vida")
+@RequestMapping("/api/hoja-vida/estudiantes")
 @RequiredArgsConstructor
+@CrossOrigin(origins = "http://localhost:4200")
 public class EstudianteController {
 
     private final EstudianteService estudianteService;
 
-    @GetMapping("/estudiantes/{codigo}")
-    public ResponseEntity<EstudianteResponseDTO> buscarPorCodigo(
-            @PathVariable String codigo) {
-
-        return ResponseEntity.ok(estudianteService.buscarPorCodigo(codigo));
+    @GetMapping
+    public ResponseEntity<List<EstudianteResponseDTO>> listar() {
+        return ResponseEntity.ok(estudianteService.listar());
     }
 
-    @GetMapping("/estudiantes/id/{identificacion}")
-    public ResponseEntity<EstudianteResponseDTO> buscarPorIdentificacion(
-            @PathVariable long identificacion) {
+    @GetMapping("/buscar")
+    public ResponseEntity<List<EstudianteResponseDTO>> buscar(
+            @RequestParam String valor) {
 
-        return ResponseEntity.ok(estudianteService.buscarPorIdentificacion(identificacion));
+        return ResponseEntity.ok(estudianteService.buscar(valor));
     }
 
-   @GetMapping("/estudiantes/buscar")
-    public ResponseEntity<List<EstudianteResponseDTO>> buscarPorNombre(
-            @RequestParam String nombre) {
-
-        return ResponseEntity.ok(estudianteService.buscarPorNombre(nombre));
-    }
+    /*
+     * @GetMapping("/codigo/{codigo}")
+     * public ResponseEntity<EstudianteResponseDTO> buscarPorCodigo(
+     * 
+     * @PathVariable String codigo) {
+     * 
+     * return ResponseEntity.ok(estudianteService.buscarPorCodigo(codigo));
+     * }
+     * 
+     * @GetMapping("/identificacion/{identificacion}")
+     * public ResponseEntity<EstudianteResponseDTO> buscarPorIdentificacion(
+     * 
+     * @PathVariable String identificacion) {
+     * 
+     * return
+     * ResponseEntity.ok(estudianteService.buscarPorIdentificacion(identificacion));
+     * }
+     * 
+     * @GetMapping("/buscar")
+     * public ResponseEntity<List<EstudianteResponseDTO>> buscarPorNombre(
+     * 
+     * @RequestParam String nombre) {
+     * 
+     * List<EstudianteResponseDTO> resultado =
+     * estudianteService.buscarPorNombre(nombre);
+     * 
+     * return ResponseEntity.ok(resultado);
+     * }
+     */
 }

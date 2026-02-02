@@ -10,7 +10,7 @@ public interface EstudianteRepository extends JpaRepository<Estudiante, Long> {
 
     Optional<Estudiante> findByCodigo(String codigo);
 
-    Optional<Estudiante> findByPersonaIdentificacion(long identificacion);
+    Optional<Estudiante> findByPersonaIdentificacion(String identificacion);
 
     List<Estudiante> findByPersonaNombreStartingWithIgnoreCase(String nombre);
 }

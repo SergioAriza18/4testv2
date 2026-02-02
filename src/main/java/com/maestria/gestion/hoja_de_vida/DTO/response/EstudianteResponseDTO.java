@@ -11,5 +11,5 @@ public class EstudianteResponseDTO {
     private String nombre;
     private String apellido;
     private String tipoIdentificacion;
-    private long identificacion;
+    private String identificacion;
 }

@@ -10,8 +10,6 @@ import com.maestria.gestion.hoja_de_vida.DTO.response.EstudianteResponseDTO;
 import com.maestria.gestion.hoja_de_vida.Mapper.EstudianteMapper;
 import com.maestria.gestion.hoja_de_vida.Repository.EstudianteRepository;
 import com.maestria.gestion.hoja_de_vida.Service.EstudianteService;
-import com.maestria.gestion.hoja_de_vida.domain.Estudiante;
-import com.maestria.gestion.hoja_de_vida.domain.Persona;
 
 @Service
 @RequiredArgsConstructor
@@ -20,51 +18,76 @@ public class EstudianteServiceImpl implements EstudianteService {
     private final EstudianteRepository estudianteRepository;
 
     @Override
-    public EstudianteResponseDTO buscarPorCodigo(String codigo) {
-        Estudiante estudiante = estudianteRepository.findByCodigo(codigo)
-                .orElseThrow(() -> new RuntimeException("Estudiante no encontrado"));
-
-        return EstudianteMapper.toResponseDTO(estudiante);
-    }
-
-    public EstudianteResponseDTO buscarPorIdentificacion(long identificacion) {
-
-        return estudianteRepository
-                .findByPersonaIdentificacion(identificacion)
-                .map(this::toDTO)
-                .orElseThrow(() ->
-                        new RuntimeException("Estudiante no encontrado"));
-    }
-
-    private EstudianteResponseDTO toDTO(Estudiante e) {
-        return EstudianteResponseDTO.builder()
-                .codigo(e.getCodigo())
-                .nombre(e.getPersona().getNombre())
-                .apellido(e.getPersona().getApellido())
-                .tipoIdentificacion(e.getPersona().getTipoIdentificacion())
-                .identificacion(e.getPersona().getIdentificacion())
-                .build();
-    }
-
-   @Override
-    public List<EstudianteResponseDTO> buscarPorNombre(String nombre) {
-
-        return estudianteRepository
-                .findByPersonaNombreStartingWithIgnoreCase(nombre)
+    public List<EstudianteResponseDTO> listar() {
+        return estudianteRepository.findAll()
                 .stream()
-                .map(estudiante -> {
-
-                    Persona persona = estudiante.getPersona();
-
-                    return EstudianteResponseDTO.builder()
-                            .codigo(estudiante.getCodigo())
-                            .nombre(persona.getNombre())
-                            .apellido(persona.getApellido())
-                            .tipoIdentificacion(persona.getTipoIdentificacion())
-                            .identificacion(persona.getIdentificacion())
-                            .build();
-                })
+                .map(EstudianteMapper::toResponseDTO)
                 .toList();
     }
 
+    @Override
+    public List<EstudianteResponseDTO> buscar(String valor) {
+
+        String criterio = valor.trim();
+
+        if (criterio.isEmpty()) {
+            return List.of();
+        }
+
+        // 1. Buscar por código
+        var porCodigo = estudianteRepository.findByCodigo(criterio);
+        if (porCodigo.isPresent()) {
+            return List.of(EstudianteMapper.toResponseDTO(porCodigo.get()));
+        }
+
+        // 2. Buscar por identificación
+        var porIdentificacion = estudianteRepository.findByPersonaIdentificacion(criterio);
+        if (porIdentificacion.isPresent()) {
+            return List.of(EstudianteMapper.toResponseDTO(porIdentificacion.get()));
+        }
+
+        // 3. Buscar por nombre
+        return estudianteRepository
+                .findByPersonaNombreStartingWithIgnoreCase(criterio)
+                .stream()
+                .map(EstudianteMapper::toResponseDTO)
+                .toList();
+    }
+
+    /*
+     * @Override
+     * public EstudianteResponseDTO buscarPorCodigo(String codigo) {
+     * 
+     * Estudiante estudiante = estudianteRepository
+     * .findByCodigo(codigo)
+     * .orElseThrow(() -> new RuntimeException("Estudiante no encontrado"));
+     * 
+     * return EstudianteMapper.toResponseDTO(estudiante);
+     * }
+     * 
+     * @Override
+     * public EstudianteResponseDTO buscarPorIdentificacion(String identificacion) {
+     * 
+     * Estudiante estudiante = estudianteRepository
+     * .findByPersonaIdentificacion(identificacion)
+     * .orElseThrow(() -> new RuntimeException("Estudiante no encontrado"));
+     * 
+     * return EstudianteMapper.toResponseDTO(estudiante);
+     * }
+     * 
+     * @Override
+     * public List<EstudianteResponseDTO> buscarPorNombre(String nombre) {
+     * 
+     * List<Estudiante> estudiantes =
+     * estudianteRepository.findByPersonaNombreStartingWithIgnoreCase(nombre);
+     * 
+     * if (estudiantes.isEmpty()) {
+     * throw new RuntimeException("No se encontraron estudiantes");
+     * }
+     * 
+     * return estudiantes.stream()
+     * .map(EstudianteMapper::toResponseDTO)
+     * .toList();
+     * }
+     */
 }

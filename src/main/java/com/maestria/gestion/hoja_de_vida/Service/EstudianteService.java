@@ -6,9 +6,14 @@ import com.maestria.gestion.hoja_de_vida.DTO.response.EstudianteResponseDTO;
 
 public interface EstudianteService {
 
+    List<EstudianteResponseDTO> listar();
+
+    List<EstudianteResponseDTO> buscar(String valor);
+
+    /* 
     EstudianteResponseDTO buscarPorCodigo(String codigo);
 
-    EstudianteResponseDTO buscarPorIdentificacion(long identificacion);
+    EstudianteResponseDTO buscarPorIdentificacion(String identificacion);
 
-    List<EstudianteResponseDTO> buscarPorNombre(String nombre);
+    List<EstudianteResponseDTO> buscarPorNombre(String nombre);*/
 }
