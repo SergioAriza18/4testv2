@@ -1,0 +1,15 @@
+package com.maestria.gestion.hoja_de_vida.DTO.response;
+
+import lombok.Builder;
+import lombok.Data;
+
+@Data
+@Builder
+public class EstudianteResponseDTO {
+
+    private String codigo;
+    private String nombre;
+    private String apellido;
+    private String tipoIdentificacion;
+    private long identificacion;
+}
