@@ -86,17 +86,9 @@ public class Estudiante {
     @Column(name = "titulo_pregrado")
     private String tituloPregrado;
 
-    /* =========================
-       Relación con Persona
-       ========================= */
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_persona", nullable = false)
     private Persona persona;
-
-    /* =========================
-       Auditoría
-       ========================= */
 
     @Column(name = "usuario_creacion")
     private Integer usuarioCreacion;
